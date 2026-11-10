@@ -195,7 +195,15 @@
   background:
     radial-gradient(closest-side, color-mix(in oklab, var(--accent) 26%, transparent), transparent),
     radial-gradient(closest-side at 70% 70%, color-mix(in oklab, var(--accent-2) 18%, transparent), transparent);
-  filter: blur(8px);
+}
+
+/*
+ * Below-the-fold sections: the browser skips their layout and paint until they near the viewport.
+ * The intrinsic size placeholder keeps the scrollbar and anchor positions stable.
+ */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 @utility bg-brand-gradient {

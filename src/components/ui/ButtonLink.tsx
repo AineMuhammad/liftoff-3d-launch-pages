@@ -7,7 +7,7 @@ const base =
 const variants = {
   primary:
     "bg-brand-gradient text-accent-fg shadow-[0_10px_30px_-12px_var(--accent),inset_0_1px_0_rgb(255_255_255/0.25)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-14px_var(--accent),inset_0_1px_0_rgb(255_255_255/0.25)]",
-  secondary: "border border-border-strong bg-surface/70 text-fg backdrop-blur hover:border-fg/30 hover:bg-surface",
+  secondary: "border border-border-strong bg-surface text-fg hover:border-fg/30 hover:bg-surface",
 } as const;
 
 export function ButtonLink({ href, children, variant = "primary", arrow = false }: { href: string; children: ReactNode; variant?: keyof typeof variants; arrow?: boolean }) {

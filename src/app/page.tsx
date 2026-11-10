@@ -50,7 +50,7 @@ export default function GalleryPage() {
               Browse templates
               <Icon name="arrow" className="size-4" />
             </a>
-            <Link href="/saas/" className="inline-flex min-h-11 items-center rounded-full border border-border-strong bg-surface/70 px-5 text-sm font-semibold backdrop-blur hover:bg-surface">
+            <Link href="/saas/" className="inline-flex min-h-11 items-center rounded-full border border-border-strong bg-surface px-5 text-sm font-semibold hover:bg-surface">
               Open a live demo
             </Link>
           </div>
@@ -77,7 +77,7 @@ export default function GalleryPage() {
                       decoding="async"
                       className="relative size-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.05]"
                     />
-                    <span className="absolute top-3 left-3 rounded-full border border-border bg-surface/80 px-2.5 py-1 text-xs font-semibold text-fg backdrop-blur">{content.brand.name}</span>
+                    <span className="absolute top-3 left-3 rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-semibold text-fg">{content.brand.name}</span>
                   </div>
                   <div className="flex flex-1 items-start justify-between gap-4 border-t border-border p-5">
                     <div>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { earlyInteractionScript } from "@/lib/early-interaction";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -21,7 +22,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body data-theme="system">{children}</body>
+      <body data-theme="system">
+        <script dangerouslySetInnerHTML={{ __html: earlyInteractionScript }} />
+        {children}
+      </body>
     </html>
   );
 }

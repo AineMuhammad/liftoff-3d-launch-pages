@@ -13,7 +13,7 @@ export function MobileMenu({ nav }: { nav: LandingContent["nav"] }) {
         <Icon name="menu" />
         <span className="sr-only">Menu</span>
       </summary>
-      <nav aria-label="Mobile" className="absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-2xl border border-border bg-surface-raised/95 p-2 shadow-[var(--shadow-lifted)] backdrop-blur-xl">
+      <nav aria-label="Mobile" className="absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-2xl border border-border bg-surface-raised p-2 shadow-[var(--shadow-lifted)]">
         {nav.map((item) => (
           <a
             key={item.href}

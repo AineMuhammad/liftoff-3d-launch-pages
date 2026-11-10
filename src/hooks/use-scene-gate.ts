@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from "react";
+import { EARLY_INTERACTION_FLAG, INTERACTION_EVENTS, isRealInteraction } from "@/lib/early-interaction";
 
-const INTERACTION_EVENTS = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
 
 function supportsWebGL() {
   try {
@@ -31,12 +31,13 @@ export function useSceneGate(target: RefObject<HTMLElement | null>, enabled: boo
     if (!enabled || open || !element) return;
     if (!supportsWebGL() || prefersSavingData()) return;
 
-    let interacted = false;
+    let interacted = (window as Window & { [EARLY_INTERACTION_FLAG]?: boolean })[EARLY_INTERACTION_FLAG] === true;
     let near = false;
     const update = () => {
       if (interacted && near) setOpen(true);
     };
-    const onInteract = () => {
+    const onInteract = (event: Event) => {
+      if (!isRealInteraction(event)) return;
       interacted = true;
       removeListeners();
       update();

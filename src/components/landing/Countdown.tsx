@@ -45,7 +45,7 @@ export function Countdown({ startsAt, label, liveLabel, location }: CountdownPro
           </p>
           <dl className="mt-3 grid max-w-md grid-cols-4 gap-2 sm:gap-3" aria-labelledby="countdown-label">
             {UNITS.map(({ key, label: unit }) => (
-              <div key={key} className="flex flex-col-reverse rounded-2xl border border-border bg-surface/80 px-2 py-3 text-center shadow-[var(--shadow-soft)] backdrop-blur">
+              <div key={key} className="flex flex-col-reverse rounded-2xl border border-border bg-surface px-2 py-3 text-center shadow-[var(--shadow-soft)]">
                 <dt className="mt-1 text-[11px] font-medium tracking-wide text-fg-muted uppercase">{unit}</dt>
                 <dd className="font-mono text-3xl font-bold tracking-tight tabular-nums" data-testid={`countdown-${key}`}>
                   {state ? String(state.parts[key]).padStart(2, "0") : "--"}

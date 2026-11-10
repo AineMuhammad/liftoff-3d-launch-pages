@@ -59,8 +59,8 @@ export function ScrollStory({ slug, scene, posterAlts, countdownTarget, frames }
             className="mx-auto flex min-h-svh max-w-6xl flex-col justify-end px-4 pt-[calc(46svh+5rem)] pb-6 sm:px-6 md:justify-center md:pt-24 md:pb-20"
           >
             <div
-              className={`rounded-3xl border border-border/70 bg-surface/80 p-6 shadow-[var(--shadow-lifted)] backdrop-blur-xl md:w-[44%] ${
-                index === 0 ? "md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none" : "md:p-8 lg:w-[40%]"
+              className={`rounded-3xl border border-border/70 bg-surface/95 p-6 shadow-[var(--shadow-lifted)] md:w-[44%] ${
+                index === 0 ? "md:border-0 md:bg-transparent md:p-0 md:shadow-none" : "md:p-8 lg:w-[40%]"
               }`}
             >
               {frame}

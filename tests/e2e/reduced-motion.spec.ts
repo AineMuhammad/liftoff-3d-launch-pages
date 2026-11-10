@@ -4,9 +4,9 @@ import { TEMPLATES, interact, stage } from "./helpers";
 test.use({ reducedMotion: "reduce" });
 
 for (const template of TEMPLATES) {
-  test(`${template.slug}: reduced motion keeps static renders and never loads 3D`, async ({ page }) => {
+  test(`${template.slug}: reduced motion keeps static renders and never loads 3D`, async ({ page, isMobile }) => {
     await page.goto(`/${template.slug}/`);
-    await interact(page);
+    await interact(page, isMobile);
 
     await expect(stage(page)).toHaveAttribute("data-stage-mode", "static");
     const poster = page.getByTestId("stage-poster");

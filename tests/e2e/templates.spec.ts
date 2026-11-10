@@ -26,10 +26,10 @@ for (const template of TEMPLATES) {
       expect(errors).toEqual([]);
     });
 
-    test("loads the 3D scene after interaction and follows the scroll story", async ({ page }) => {
+    test("loads the 3D scene after interaction and follows the scroll story", async ({ page, isMobile }) => {
       const errors = trackPageErrors(page);
       await page.goto(`/${template.slug}/`);
-      await interact(page);
+      await interact(page, isMobile);
 
       await expect(stage(page)).toHaveAttribute("data-stage-mode", "3d", { timeout: 30_000 });
       await expect(page.locator("canvas")).toBeVisible();

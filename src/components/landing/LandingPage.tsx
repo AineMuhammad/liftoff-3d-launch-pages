@@ -27,7 +27,7 @@ export function LandingPage({ content }: { content: LandingContent }) {
         <Testimonials testimonials={content.testimonials} />
         <Pricing pricing={content.pricing} />
         <Faq faq={content.faq} />
-        <section id="waitlist" aria-labelledby="waitlist-title" className="px-4 pt-4 pb-16 sm:px-6 sm:pb-20">
+        <section id="waitlist" aria-labelledby="waitlist-title" className="defer-render px-4 pt-4 pb-16 sm:px-6 sm:pb-20">
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border bg-bg-subtle p-6 sm:p-10 lg:p-12">
             <div className="glow absolute -top-40 -left-24 size-[36rem] rounded-full" aria-hidden="true" />
             <div className="dot-grid absolute inset-0" aria-hidden="true" />

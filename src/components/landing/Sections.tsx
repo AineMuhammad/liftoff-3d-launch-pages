@@ -22,7 +22,7 @@ function SectionHeading({ id, eyebrow, title, aside }: { id: string; eyebrow?: s
 
 function Section({ id, children, subtle = false }: { id: string; children: ReactNode; subtle?: boolean }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`px-4 py-16 sm:px-6 sm:py-20 ${subtle ? "border-y border-border bg-bg-subtle" : ""}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`defer-render px-4 py-16 sm:px-6 sm:py-20 ${subtle ? "border-y border-border bg-bg-subtle" : ""}`}>
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
   );

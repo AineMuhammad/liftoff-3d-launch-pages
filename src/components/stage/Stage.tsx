@@ -94,7 +94,7 @@ export function Stage({ slug, scene, posterAlts, activeStep, story, countdownTar
       )}
       {mode === "3d" && <p className="sr-only">{posterAlts[frame]}</p>}
       {mode === "loading" && (
-        <p role="status" className="absolute right-4 bottom-4 flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1.5 text-xs font-medium text-fg-muted shadow-[var(--shadow-soft)] backdrop-blur">
+        <p role="status" className="absolute right-4 bottom-4 flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-fg-muted shadow-[var(--shadow-soft)]">
           <span className="size-3 animate-spin rounded-full border-2 border-fg-muted border-t-transparent" aria-hidden="true" />
           Loading 3D…
         </p>

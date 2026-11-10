@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 
 export function Footer({ brand, footer }: { brand: string; footer: LandingContent["footer"] }) {
   return (
-    <footer className="border-t border-border bg-bg-subtle px-4 pt-16 pb-10 sm:px-6">
+    <footer className="defer-render border-t border-border bg-bg-subtle px-4 pt-16 pb-10 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:justify-between">
         <div>
           <p className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">

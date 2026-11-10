@@ -17,10 +17,14 @@ export function trackPageErrors(page: Page) {
   return errors;
 }
 
-/** Something a real visitor does first: move the pointer and scroll a little. This is what unlocks the 3D chunk. */
-export async function interact(page: Page) {
-  await page.mouse.move(200, 300);
-  await page.evaluate(() => window.scrollBy(0, 40));
+/** Something a real visitor does first: move the pointer and scroll with the wheel. This is what unlocks the 3D chunk. */
+export async function interact(page: Page, isMobile = false) {
+  if (isMobile) {
+    await page.touchscreen.tap(200, 120);
+  } else {
+    await page.mouse.move(200, 300);
+    await page.mouse.wheel(0, 40);
+  }
 }
 
 export async function expectNoHorizontalOverflow(page: Page) {
