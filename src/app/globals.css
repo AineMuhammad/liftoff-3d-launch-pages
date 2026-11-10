@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Rebrand by editing the variables below: Tailwind utilities (bg-bg, text-fg, bg-accent …)
+ * and the 3D scenes (--scene-*) both read from them. Re-run `npm run renders` after changing scene colours
+ * so the static poster images match.
+ */
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f9;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --fg: #0a0a0f;
+  --fg-muted: #52525e;
+  --border: #e6e6eb;
+  --border-strong: #d4d4dc;
+  --accent: #3451c7;
+  --accent-2: #6d28d9;
+  --accent-fg: #ffffff;
+  --accent-soft: #eef0fc;
+  --focus: #1d4ed8;
+  --danger: #b42318;
+  --success: #067647;
+  --radius: 1.25rem;
+  --shadow-color: 230 20% 20%;
+  --grid-dot: rgb(10 10 15 / 0.09);
+
+  --scene-primary: #3451c7;
+  --scene-secondary: #7c8cff;
+  --scene-tertiary: #f2a65a;
+  --scene-neutral: #2a2e37;
+  --scene-metal: #c9ccd2;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #08080b;
+  --bg-subtle: #0e0e13;
+  --surface: #121218;
+  --surface-raised: #17171f;
+  --fg: #f4f4f7;
+  --fg-muted: #a1a1ad;
+  --border: #23232d;
+  --border-strong: #32323e;
+  --accent: #9aabff;
+  --accent-2: #c4b5fd;
+  --accent-fg: #08080b;
+  --accent-soft: #1b1e36;
+  --focus: #b4c2ff;
+  --danger: #ff8a7a;
+  --success: #6ce0a6;
+  --shadow-color: 0 0% 0%;
+  --grid-dot: rgb(255 255 255 / 0.07);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    --bg: #08080b;
+    --bg-subtle: #0e0e13;
+    --surface: #121218;
+    --surface-raised: #17171f;
+    --fg: #f4f4f7;
+    --fg-muted: #a1a1ad;
+    --border: #23232d;
+    --border-strong: #32323e;
+    --accent: #9aabff;
+    --accent-2: #c4b5fd;
+    --accent-fg: #08080b;
+    --accent-soft: #1b1e36;
+    --focus: #b4c2ff;
+    --danger: #ff8a7a;
+    --success: #6ce0a6;
+    --shadow-color: 0 0% 0%;
+    --grid-dot: rgb(255 255 255 / 0.07);
+    color-scheme: dark;
+  }
+}
+
+/* Per-template brand colours. Each landing page sets data-template on its wrapper. */
+[data-template="hardware"] {
+  --accent: #c2410c;
+  --accent-2: #b45309;
+  --accent-soft: #fdf0e8;
+  --scene-primary: #f26b1d;
+  --scene-secondary: #3a3f4b;
+  --scene-tertiary: #e9b949;
+  /* Ceramic white of the case and buds. */
+  --scene-neutral: #f3f2ee;
+}
+[data-template="mobile-app"] {
+  --accent: #047857;
+  --accent-2: #0f766e;
+  --accent-soft: #e6f6f0;
+  --scene-neutral: #1f2329;
+  --scene-metal: #b8bcc4;
+}
+[data-template="saas"] {
+  --accent: #4338ca;
+  --accent-2: #6d28d9;
+  --accent-soft: #eeedfd;
+  --scene-primary: #5b5bf0;
+  --scene-secondary: #36c2b4;
+  --scene-tertiary: #f08a5d;
+}
+[data-template="event"] {
+  --accent: #f0abfc;
+  --accent-2: #c4b5fd;
+  --accent-fg: #1a0b1e;
+  --accent-soft: #2a1530;
+  --scene-primary: #f472d0;
+  --scene-neutral: #262037;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"][data-template="hardware"] {
+    --accent: #fb923c;
+    --accent-2: #fbbf24;
+    --accent-fg: #1a0d05;
+    --accent-soft: #2a180c;
+  }
+  [data-theme="system"][data-template="mobile-app"] {
+    --accent: #34d399;
+    --accent-2: #5eead4;
+    --accent-fg: #04140e;
+    --accent-soft: #0c2820;
+  }
+  [data-theme="system"][data-template="saas"] {
+    --accent: #a5b4fc;
+    --accent-2: #c4b5fd;
+    --accent-fg: #0b0d12;
+    --accent-soft: #1b1e36;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --radius-brand: var(--radius);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 8px 24px -12px hsl(var(--shadow-color) / 0.18);
+  --shadow-lifted: 0 1px 2px hsl(var(--shadow-color) / 0.08), 0 24px 48px -24px hsl(var(--shadow-color) / 0.35);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Anchor targets land below the floating header. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Faint dot texture, faded out towards the edges. Purely decorative. */
+@utility dot-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* Soft brand-coloured light behind 3D and call-to-action panels. */
+@utility glow {
+  background:
+    radial-gradient(closest-side, color-mix(in oklab, var(--accent) 26%, transparent), transparent),
+    radial-gradient(closest-side at 70% 70%, color-mix(in oklab, var(--accent-2) 18%, transparent), transparent);
+  filter: blur(8px);
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+/* A 1px gradient border that keeps the card's own background. */
+@utility border-gradient {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, var(--accent), var(--accent-2)) border-box;
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.scroll-progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .pulse-dot {
+    animation: pulse-dot 2.4s ease-out infinite;
+  }
+  /* Scroll-linked effects use CSS scroll timelines: no JavaScript, and browsers without support just skip them. */
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+out/
+.e2e-build/
+next-env.d.ts
+*.tsbuildinfo
+
+# test output
+playwright-report/
+test-results/
+.lighthouseci/
+coverage/
+
+# env files (keep the example)
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+*.log
+.vercel
