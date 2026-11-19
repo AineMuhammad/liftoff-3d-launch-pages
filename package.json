@@ -2,6 +2,7 @@
   "name": "liftoff-3d-launch-pages",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
   "description": "Four scroll-driven 3D landing page templates for product launches.",
   "type": "module",
   "engines": {
