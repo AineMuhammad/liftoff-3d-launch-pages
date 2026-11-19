@@ -4,7 +4,7 @@ Liftoff is a starter kit of four product-launch landing pages with scroll-driven
 
 ## Screenshots
 
-<!-- Add screenshots here: one per template at desktop and mobile width. `public/renders/*-0-1080.webp` make good thumbnails. -->
+![Hardware launch template](docs/screenshots/hardware.jpg)
 
 | Hardware | Mobile app | SaaS | Event |
 | --- | --- | --- | --- |
