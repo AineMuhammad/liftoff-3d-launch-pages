@@ -2,13 +2,9 @@
 
 Liftoff is a starter kit of four product-launch landing pages with scroll-driven 3D: wireless earbuds whose case opens and whose parts explode apart, a mobile app on a 3D phone whose screen changes with every section, a SaaS page with an iridescent liquid form that ripples with scroll and swells toward the cursor, and an event page with 3D dot-matrix typography and a live countdown. Each template is driven by a single content file. The 3D loads only after the visitor interacts, so pages score in the mid-to-high 90s on Lighthouse mobile, and visitors who prefer reduced motion get crisp static renders instead. The output is a plain static site with no database and no server. Swap the copy, set your waitlist endpoint and deploy.
 
-## Screenshots
-
-![Hardware launch template](docs/screenshots/hardware.jpg)
-
 | Hardware | Mobile app | SaaS | Event |
 | --- | --- | --- | --- |
-| _screenshot_ | _screenshot_ | _screenshot_ | _screenshot_ |
+| ![Hardware](docs/screenshots/hardware.jpg) | ![Mobile app](docs/screenshots/mobile-app.jpg) | ![SaaS](docs/screenshots/saas.jpg) | ![Event](docs/screenshots/event.jpg) |
 
 ## Features
 
